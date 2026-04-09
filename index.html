@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EME Innovative</title>
+<title>EME Innovative | Creative Digital Solutions</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
 <style>
-
 :root{
 --blue:#5B95C2;
 --yellow:#F2B705;
 --dark:#020617;
 --card:#0f172a;
+--whatsapp:#25D366;
 }
 
 *{
@@ -20,6 +21,7 @@ margin:0;
 padding:0;
 box-sizing:border-box;
 font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
 }
 
 body{
@@ -31,38 +33,48 @@ overflow-x:hidden;
 
 /* NAVBAR */
 header{
-position:fixed;
+position:sticky;
 top:0;
-left:0;
 width:100%;
 height:70px;
 display:flex;
 align-items:center;
 justify-content:space-between;
 padding:0 8%;
-background:rgba(2,6,23,0.8);
-backdrop-filter:blur(10px);
+background:rgba(2,6,23,0.95);
+backdrop-filter:blur(12px);
 z-index:1000;
+border-bottom:1px solid rgba(242,183,5,0.1);
 }
 
 .logo{
 display:flex;
 align-items:center;
-gap:12px;
+gap:10px;
 font-weight:600;
-font-size:18px;
+font-size:19px;
 }
 
 .logo img{
-width:42px;
+width:40px;
+}
+
+nav{
+display:flex;
+align-items:center;
 }
 
 nav a{
-margin-left:28px;
+margin-left:30px;
 text-decoration:none;
 color:white;
 font-weight:500;
 position:relative;
+transition:0.3s;
+}
+
+nav a:hover{
+color:var(--yellow);
 }
 
 nav a::after{
@@ -80,6 +92,21 @@ nav a:hover::after{
 width:100%;
 }
 
+/* MOBILE MENU */
+.menu-btn{
+display:none;
+flex-direction:column;
+cursor:pointer;
+gap:6px;
+}
+
+.menu-btn span{
+height:3px;
+width:28px;
+background:white;
+border-radius:2px;
+}
+
 /* HERO */
 .hero{
 min-height:100vh;
@@ -88,19 +115,31 @@ flex-direction:column;
 justify-content:center;
 align-items:center;
 text-align:center;
-padding:140px 10% 80px 10%;
-background:radial-gradient(circle at top,var(--blue) -250%,#020617 60%);
+padding:120px 10% 100px;
+background:radial-gradient(circle at top,var(--blue) -180%,#020617 65%);
+position:relative;
+overflow:hidden;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+top:0; left:0; right:0; bottom:0;
+background:radial-gradient(circle at center, rgba(242,183,5,0.08) 0%, transparent 70%);
+pointer-events:none;
 }
 
 .hero img{
 width:130px;
 margin-bottom:30px;
-animation:float 4s ease-in-out infinite;
+animation:float 5s ease-in-out infinite;
 }
 
 .hero h1{
 font-size:52px;
+line-height:1.1;
 margin-bottom:20px;
+font-weight:700;
 }
 
 .hero span{
@@ -108,53 +147,168 @@ color:var(--yellow);
 }
 
 .hero p{
-max-width:650px;
-opacity:0.85;
-margin-bottom:35px;
-font-size:17px;
+max-width:680px;
+opacity:0.9;
+margin-bottom:40px;
+font-size:18px;
 }
 
 .btn{
-padding:14px 34px;
+padding:15px 38px;
 border:none;
-border-radius:40px;
+border-radius:50px;
 background:linear-gradient(45deg,var(--blue),var(--yellow));
-color:black;
+color:#000;
 font-weight:600;
+font-size:17px;
 cursor:pointer;
-transition:0.35s;
+transition:all 0.4s ease;
+box-shadow:0 8px 20px rgba(91,149,194,0.3);
 }
 
 .btn:hover{
-transform:scale(1.08);
+transform:translateY(-4px) scale(1.06);
+box-shadow:0 12px 30px rgba(242,183,5,0.4);
 }
 
-/* SECTIONS */
+/* SERVICES */
 section{
-padding:100px 10%;
+padding:110px 10%;
 }
 
 .section-title{
 text-align:center;
-font-size:36px;
-margin-bottom:60px;
+font-size:38px;
+margin-bottom:70px;
+font-weight:600;
+position:relative;
+display:inline-block;
 }
 
-/* SERVICES */
+.section-title::after{
+content:"";
+position:absolute;
+bottom:-12px;
+left:50%;
+transform:translateX(-50%);
+width:60px;
+height:3px;
+background:linear-gradient(to right, var(--blue), var(--yellow));
+border-radius:10px;
+}
+
 .services{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-gap:30px;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:32px;
 }
 
 .card{
 background:var(--card);
-padding:35px 28px;
-border-radius:14px;
-transition:0.4s;
+padding:40px 30px;
+border-radius:18px;
+transition:all 0.4s ease;
 border:1px solid transparent;
+}
+
+.card:hover{
+transform:translateY(-12px);
+border:1px solid var(--yellow);
+box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+.card h3{
+color:var(--yellow);
+margin-bottom:16px;
+font-size:22px;
+}
+
+.card p{
+opacity:0.85;
+font-size:15.5px;
+}
+
+/* CONTACT */
+.contact{
+text-align:center;
+max-width:720px;
+margin:auto;
+}
+
+.contact p{
+margin-bottom:16px;
+font-size:17px;
+opacity:0.9;
+}
+
+/* FOOTER */
+footer{
+padding:40px 10%;
+text-align:center;
+background:#020617;
+border-top:1px solid #111;
+font-size:14.5px;
+opacity:0.85;
+}
+
+/* FLOATING WHATSAPP BUTTON */
+.whatsapp-float{
+position:fixed;
+bottom:25px;
+right:25px;
+width:65px;
+height:65px;
+background:var(--whatsapp);
+color:white;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:32px;
+box-shadow:0 8px 25px rgba(37,211,102,0.5);
+z-index:9999;
+transition:all 0.3s ease;
+text-decoration:none;
+}
+
+.whatsapp-float:hover{
+transform:scale(1.15);
+box-shadow:0 12px 30px rgba(37,211,102,0.7);
+}
+
+/* SCROLL TO TOP */
+#topBtn{
+position:fixed;
+bottom:100px;
+right:25px;
+background:linear-gradient(45deg,var(--blue),var(--yellow));
+border:none;
+border-radius:50%;
+width:48px;
+height:48px;
+font-size:22px;
+color:white;
+cursor:pointer;
+display:none;
+z-index:9998;
+box-shadow:0 6px 15px rgba(0,0,0,0.4);
+transition:0.3s;
+}
+
+#topBtn:hover{
+transform:scale(1.1);
+}
+
+/* ANIMATIONS */
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-18px);}
+}
+
+.card{
 opacity:0;
-transform:translateY(40px);
+transform:translateY(50px);
+transition:all 0.6s ease;
 }
 
 .card.show{
@@ -162,167 +316,174 @@ opacity:1;
 transform:translateY(0);
 }
 
-.card:hover{
-transform:translateY(-8px);
-border:1px solid var(--yellow);
-}
-
-.card h3{
-color:var(--yellow);
-margin-bottom:14px;
-font-size:20px;
-}
-
-.card p{
-opacity:0.85;
-font-size:15px;
-}
-
-/* CONTACT */
-.contact{
-text-align:center;
-max-width:700px;
-margin:auto;
-}
-
-.contact p{
-margin-bottom:12px;
-opacity:0.85;
-font-size:16px;
-}
-
-footer{
-padding:28px;
-text-align:center;
+/* MOBILE */
+@media(max-width:768px){
+nav{
+position:absolute;
+top:70px;
+right:0;
 background:#020617;
-border-top:1px solid #111;
-font-size:14px;
-opacity:0.8;
+flex-direction:column;
+width:240px;
+padding:25px;
+box-shadow:-5px 5px 20px rgba(0,0,0,0.5);
+display:none;
+border-radius:0 0 0 12px;
 }
 
-/* FLOAT ANIMATION */
-@keyframes float{
-0%{transform:translateY(0px)}
-50%{transform:translateY(-10px)}
-100%{transform:translateY(0px)}
+nav a{
+margin:14px 0;
+font-size:17px;
 }
 
+nav.show{
+display:flex;
+}
+
+.menu-btn{
+display:flex;
+}
+
+.hero h1{
+font-size:40px;
+}
+
+.hero p{
+font-size:17px;
+}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-
 <div class="logo">
-<img src="logo.png">
+<img src="logo.png" alt="EME Innovative">
 EME Innovative
 </div>
 
-<nav>
+<div class="menu-btn" id="menuBtn">
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+<nav id="navMenu">
 <a href="#">Home</a>
 <a href="#services">Services</a>
 <a href="#contact">Contact</a>
 </nav>
-
 </header>
 
 <section class="hero">
-
-<img src="logo.png">
+<img src="logo.png" alt="EME Innovative Logo">
 
 <h1>Creative Digital <span>Solutions</span></h1>
 
 <p>
-EME Innovative helps businesses grow through powerful design, modern websites, and digital creativity. We combine technology and creativity to build strong brand identities and engaging digital experiences.
+EME Innovative helps businesses grow through powerful design, modern websites, and digital creativity. We turn ideas into impactful brand experiences.
 </p>
 
-<button class="btn">Start a Project</button>
-
+<a href="https://wa.me/250787749227?text=Hello%20EME%20Innovative%2C%20I%20would%20like%20to%20start%20a%20project%20with%20you." target="_blank" class="btn">
+Start a Project on WhatsApp
+</a>
 </section>
 
 <section id="services">
-
 <h2 class="section-title">Our Services</h2>
 
 <div class="services">
-
 <div class="card">
 <h3>Logo Design</h3>
-<p>
-We design unique and memorable logos that represent your brand identity. Our logos are modern, scalable, and suitable for websites, social media, print, and branding materials.
-</p>
+<p>We create unique, memorable logos that capture your brand essence and make your business stand out.</p>
 </div>
-
 <div class="card">
 <h3>Social Media Design</h3>
-<p>
-We create eye‑catching social media graphics and marketing visuals that help brands stand out online and attract customers on platforms like Instagram, Facebook, and TikTok.
-</p>
+<p>Eye-catching posts, stories, and visuals that boost engagement and grow your online presence.</p>
 </div>
-
 <div class="card">
 <h3>Video Editing</h3>
-<p>
-Professional video editing for promotional content, reels, advertisements, and brand storytelling to help businesses communicate their message clearly and creatively.
-</p>
+<p>Professional video editing for reels, ads, promos, and storytelling that connects with your audience.</p>
 </div>
-
 <div class="card">
 <h3>Website Design</h3>
-<p>
-We build modern, responsive websites that look great on all devices and help businesses present their services professionally online.
-</p>
+<p>Modern, fast, and responsive websites that look great and convert visitors into customers.</p>
 </div>
-
 <div class="card">
 <h3>Brand Identity</h3>
-<p>
-Complete brand identity creation including logo systems, color palettes, typography, and visual guidelines that give your business a consistent professional image.
-</p>
+<p>Complete branding packages including logo, colors, typography, and guidelines.</p>
 </div>
-
 <div class="card">
 <h3>Digital Marketing</h3>
-<p>
-Strategic digital marketing support including content design, promotional materials, and visual campaigns that help businesses reach more customers online.
-</p>
+<p>Creative campaigns and visuals designed to attract more customers and grow your business.</p>
 </div>
-
 </div>
-
 </section>
 
 <section id="contact" class="contact">
-
-<h2 class="section-title">Contact</h2>
-
+<h2 class="section-title">Let's Work Together</h2>
 <p>Email: rukundoelisee2023@gmail.com</p>
-<p>Phone: +250787749227</p>
+<p>Phone: +250 787 749 227</p>
 <p>Kigali, Rwanda</p>
 
+<br><br>
+<a href="https://wa.me/250787749227?text=Hello%20EME%20Innovative%2C%20I%20would%20like%20to%20start%20a%20project%20with%20you." target="_blank" class="btn">
+Chat on WhatsApp Now
+</a>
 </section>
 
 <footer>
-
-© 2026 EME Innovative — Creative Digital Agency
-
+© <span id="year"></span> EME Innovative — Creative Digital Agency in Kigali, Rwanda
 </footer>
 
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/250787749227?text=Hello%20EME%20Innovative%2C%20I%20would%20like%20to%20start%20a%20project%20with%20you." target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Scroll to Top -->
+<button id="topBtn">↑</button>
+
 <script>
+// Mobile Menu
+const menuBtn = document.getElementById("menuBtn");
+const navMenu = document.getElementById("navMenu");
 
-const cards=document.querySelectorAll('.card');
+menuBtn.addEventListener("click", () => {
+navMenu.classList.toggle("show");
+});
 
-const observer=new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
+// Service Cards Animation
+const cards = document.querySelectorAll('.card');
+
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
 entry.target.classList.add('show');
 }
-})
-},{threshold:0.2});
+});
+}, { threshold: 0.15 });
 
-cards.forEach(card=>observer.observe(card));
+cards.forEach(card => observer.observe(card));
 
+// Scroll to Top
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+if (document.documentElement.scrollTop > 400) {
+topBtn.style.display = "block";
+} else {
+topBtn.style.display = "none";
+}
+});
+
+topBtn.addEventListener("click", () => {
+window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// Dynamic Year
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
